@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Boris Shor">
-<meta name="dcterms.date" content="2026-10-26">
+<meta name="dcterms.date" content="2026-11-01">
 
 <title>Denver City Council, 2011–2026</title>
 <style>
@@ -2217,14 +2217,16 @@ table { font-size: .88rem; }
     <h2 id="toc-title">Appendix contents</h2>
    
   <ul>
-  <li><a href="#dataset-and-event-construction" id="toc-dataset-and-event-construction" class="nav-link active" data-scroll-target="#dataset-and-event-construction">Dataset and event construction</a></li>
-  <li><a href="#retention-and-council-coverage" id="toc-retention-and-council-coverage" class="nav-link" data-scroll-target="#retention-and-council-coverage">Retention and council coverage</a></li>
-  <li><a href="#party-evidence-and-starting-values" id="toc-party-evidence-and-starting-values" class="nav-link" data-scroll-target="#party-evidence-and-starting-values">Party evidence and starting values</a></li>
+  <li><a href="#dataset-and-construction" id="toc-dataset-and-construction" class="nav-link active" data-scroll-target="#dataset-and-construction">Dataset and construction</a></li>
+  <li><a href="#retention-and-coverage" id="toc-retention-and-coverage" class="nav-link" data-scroll-target="#retention-and-coverage">Retention and coverage</a></li>
+  <li><a href="#evidence-and-starting-values" id="toc-evidence-and-starting-values" class="nav-link" data-scroll-target="#evidence-and-starting-values">Evidence and starting values</a></li>
   <li><a href="#model-and-identification" id="toc-model-and-identification" class="nav-link" data-scroll-target="#model-and-identification">Model and identification</a></li>
-  <li><a href="#diagnostics" id="toc-diagnostics" class="nav-link" data-scroll-target="#diagnostics">Diagnostics</a></li>
-  <li><a href="#comparison-with-the-20192026-fit" id="toc-comparison-with-the-20192026-fit" class="nav-link" data-scroll-target="#comparison-with-the-20192026-fit">Comparison with the 2019–2026 fit</a></li>
-  <li><a href="#member-estimates" id="toc-member-estimates" class="nav-link" data-scroll-target="#member-estimates">Member estimates</a></li>
+  <li><a href="#sequential-fitting-and-diagnostics" id="toc-sequential-fitting-and-diagnostics" class="nav-link" data-scroll-target="#sequential-fitting-and-diagnostics">Sequential fitting and diagnostics</a>
+  <ul class="collapse">
+  <li><a href="#alternative-historical-alignment" id="toc-alternative-historical-alignment" class="nav-link" data-scroll-target="#alternative-historical-alignment">Alternative historical alignment</a></li>
+  </ul></li>
   <li><a href="#external-comparisons" id="toc-external-comparisons" class="nav-link" data-scroll-target="#external-comparisons">External comparisons</a></li>
+  <li><a href="#member-estimates" id="toc-member-estimates" class="nav-link" data-scroll-target="#member-estimates">Member estimates</a></li>
   <li><a href="#reproduction-and-remaining-limits" id="toc-reproduction-and-remaining-limits" class="nav-link" data-scroll-target="#reproduction-and-remaining-limits">Reproduction and remaining limits</a></li>
   </ul>
 </nav>
@@ -2251,7 +2253,7 @@ table { font-size: .88rem; }
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 26, 2026</p>
+      <p class="date">November 1, 2026</p>
     </div>
   </div>
   
@@ -2263,18 +2265,18 @@ table { font-size: .88rem; }
 </header>
 
 
-<p>This appendix documents the pooled 2011–2026 model behind the <a href="denver-report.html">Denver report</a>. The reported estimates cover 35 people and 1,060 divided voting events. Prior estimates and report pages remain archived separately.</p>
-<section id="dataset-and-event-construction" class="level2">
-<h2 class="anchored" data-anchor-id="dataset-and-event-construction">Dataset and event construction</h2>
-<p>The source is the October 26 Denver package associated with <a href="https://github.com/MyTownRepo/council-votes/pull/38">PR #38</a>: <strong>761 meetings, 5,161 voting events, 66,975 responses and 35 distinct people</strong>, beginning July 2011. Of the voting events, 1,084 are divided. Original ZIPs and extracted tables are preserved in <code>Jacob/2026-10-26-denver/</code>. The data ZIP SHA-256 is <code>d5aa40fe904c5c55b5940e76f46a9373607e1ea18f24bca6c8ea17423d745f9b</code>; the source ZIP is preserved independently. Both match the author’s manifest and Drive metadata and pass ZIP integrity checks.</p>
-<p><strong>One event per actual vote.</strong> Consent blocks and jointly adopted items carry one response vector with links to the relevant agenda items. Matching vectors alone are not a reason to merge separate votes. Four previously duplicated 2019+ en-bloc events are removed in this package; all 32,087 shared event/person responses agree with the preceding package. No further local vote deduplication or vote-cell override is applied.</p>
-<p><strong>Source choice.</strong> Before August 15, 2016, the package uses structured Legistar vote records. From that date the package’s minutes comparison selects the source. The earlier inventory’s claim that minutes did not exist before August 2016 was an API-field limitation: the producer subsequently found minutes PDFs linked from meeting pages for 248 of 260 earlier meetings. These sources are retained, but the earlier period has not undergone the full meeting-by-meeting comparison. Four duplicated MIGRATED/native meeting pairs in 2016 are reduced to one kept record each, with exclusions and three disagreements documented in the delivery README. Missing records remain explicit in the gap and coverage tables.</p>
-<p><strong>Checks.</strong> Our local inventory verifies event/person uniqueness, complete local IDs and every event’s yea/nay totals against member responses. Our prior source check supported 16 seeded random events (208 responses) and 14 targeted events plus three exclusions in the recent data; four claims were independently reopened by the supervising researcher. The producer reports a separate 40-event/520-response check of the extension against printed minutes, with a fresh Legistar pull for 38 of them. The latter is author-reported evidence, not forty additional independent checks by us. See the <a href="Jacob/2026-10-26-denver/readme.md">October 26 delivery record</a> and <a href="Jacob/2026-10-15-denver/audit/supervision.md">prior supervision</a>.</p>
+<p>This appendix documents the <a href="denver-report.html">Denver report</a>: 31 people, 1,055 contested events and 12,823 binary responses across four elected councils. The last council is the 2023–2027 elected term, observed through October 2026; no 2027 votes are claimed.</p>
+<section id="dataset-and-construction" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-and-construction">Dataset and construction</h2>
+<p>The source is the October 26 published roll-call package associated with <a href="https://github.com/MyTownRepo/council-votes/pull/38">PR #38</a>. It contains 761 meeting-coverage rows, 5,161 events, 66,975 responses, 35 people and 1,084 divided events. Original data and source ZIPs are preserved in <code>Jacob/2026-10-26-denver/</code>; data SHA-256 <code>d5aa40fe904c5c55b5940e76f46a9373607e1ea18f24bca6c8ea17423d745f9b</code>. Both downloads match the author manifest and Drive metadata.</p>
+<p><strong>One event per actual vote.</strong> Consent blocks and jointly adopted measures have one response vector with links to relevant items. Identical vectors alone do not establish duplicate events. Four previously duplicated 2019+ en-bloc events are removed upstream; all 32,087 shared responses agree with the preceding package. Four MIGRATED/native duplicate meeting pairs in 2016 are reduced to one copy. No additional local vote deduplication or cell override is applied.</p>
+<p><strong>Source selection.</strong> Before August 15, 2016, the package uses structured Legistar votes. Thereafter the package’s minutes comparison chooses the meeting source. Official minutes were located for 248 of 260 earlier meetings, correcting an API-only inventory that had missed their links; the earlier period has not had the full meeting-by-meeting reconciliation. Gaps and three differing duplicate-meeting records are documented in the delivery.</p>
+<p><strong>Checks.</strong> Local checks reproduce event totals and verify event/person uniqueness and identity coverage. Our earlier minutes checks supported sixteen seeded-random recent events (208 responses), fourteen targeted events and three exclusions, with four supervisory reopenings. A separate supervised twelve-event Faatz sample supported every sampled response; root reopened three. Two agent page references were corrected, and internal minutes inconsistencies in a bill number and en-bloc tally were qualified rather than silently resolved. These checks are bounded diagnostics, not error-rate estimates. The producer separately reports forty earlier events/520 responses matching minutes, with 38 also matching a fresh Legistar pull; that is not forty additional independent checks by us. Local records: <code>Data/Denver/faatz_vote_audit_2026-10-26/</code> and the dated delivery audits.</p>
 </section>
-<section id="retention-and-council-coverage" class="level2">
-<h2 class="anchored" data-anchor-id="retention-and-council-coverage">Retention and council coverage</h2>
-<p>Yea is 1 and nay 0; all other statuses, including absence, abstention, recusal and unrecorded responses, are missing. Retain at least one member on each side and at least ten observed binary responses per event, with at least three retained votes per member. Repeat the screens until stable. These are the prior Denver thresholds, not a newly chosen historical screen.</p>
-<p>This leaves <strong>35 people, 1,060 events and 12,873 binary responses</strong>; 554 events have a one-member minority. All 35 package people survive. Michael B. Hancock, Carol Boigon, Marsha Johnson and Doug Linkhart appear only at the outgoing council’s July 11, 2011 meeting, with five retained responses each. They are not a complete 2007–2011 council sample.</p>
+<section id="retention-and-coverage" class="level2">
+<h2 class="anchored" data-anchor-id="retention-and-coverage">Retention and coverage</h2>
+<p>Yea is 1, nay 0; absence, abstention, recusal, unrecorded and other nonbinary responses are missing. Retain at least one vote each side, ten observed binary responses per event and three retained votes per member, iterating until stable. These are the established Denver thresholds.</p>
+<p>The reported sample begins with the council taking office July 2011. Five events/50 responses from the outgoing council’s final July 11 meeting are omitted. Four transition-only members—Hancock, Boigon, Johnson and Linkhart—therefore do not enter this fit. Their observed fragments are not treated as a full earlier term. This leaves <strong>31 people, 1,055 events and 12,823 responses</strong>, including 550 one-member-minority events. Faatz has 235 responses here rather than the 240 including the outgoing fragment.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="report-table-wrap" role="region" aria-label="Data table" tabindex="0">
@@ -2286,44 +2288,32 @@ table { font-size: .88rem; }
 <th style="text-align: right;" data-quarto-table-cell-role="th">Members</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Retained events</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Observed responses</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Partial coverage</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">2007⁠-⁠2011</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: left;">50</td>
-<td style="text-align: left;">TRUE</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">2011⁠-⁠2015</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">239</td>
 <td style="text-align: left;">2,886</td>
-<td style="text-align: left;">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">2015⁠-⁠2019</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">184</td>
 <td style="text-align: left;">2,196</td>
-<td style="text-align: left;">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">2019⁠-⁠2023</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">366</td>
 <td style="text-align: left;">4,481</td>
-<td style="text-align: left;">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">2023⁠-⁠2027</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">266</td>
 <td style="text-align: left;">3,260</td>
-<td style="text-align: left;">FALSE</td>
 </tr>
 </tbody>
 </table>
@@ -2331,13 +2321,13 @@ table { font-size: .88rem; }
 </div>
 </div>
 </div>
-<p>Each official has a single ideal point across service, not one per council. Overlapping members link councils; the outgoing fragment is displayed separately and excluded from any account of complete council coverage. <code>member_overlap_by_year.csv</code> records observed membership by year.</p>
+<p>Each member has one pooled position across service, not a position per council. Six returning members link the first two councils, eight link the next pair and seven link the last pair. <code>member_overlap.csv</code> records per-person response counts by council.</p>
 </section>
-<section id="party-evidence-and-starting-values" class="level2">
-<h2 class="anchored" data-anchor-id="party-evidence-and-starting-values">Party evidence and starting values</h2>
-<p>Both chains start from the same researched party vector: <strong>Democratic −1, Republican +1, Independent/unknown 0</strong>. There are 25 Democratic starts, one Republican (Faatz), and nine zeros. The older progressive-wing initialization is not used in this fit. Labels set only starting values: they are not vote observations, fixed positions or informative priors.</p>
-<p>Eighteen labels come from the packaged pilot; CdeBaca’s existing local evidence supplies another. Supervised Luna-medium and Sonnet research supplies eight additional people, including Johnson’s Democratic label in a contemporaneous political blog. All party observations retain their source dates and evidence types; the blog’s Marcia spelling is matched to the District 5 incumbent named Marsha in the package. The five pilot/package ID differences are crosswalked through stable Legistar person IDs, not silently merged or reallocated.</p>
-<p><strong>Temporal limits.</strong> Brown’s retrospective Democratic label concerns 2001. Brooks’s official Democratic designation is for a December 2019 state appointment after his council service. Linkhart’s Democratic observation is from 2015, after council service. Faatz’s retrospective first-person Republican statement explicitly describes council service. New’s contemporary Independent self-description is retained separately from his undated earlier Democratic/Republican affiliations. None establishes a continuous affiliation interval by assumption. Eight people remain Unknown. Party-organization evidence is not automatically registration or membership.</p>
+<section id="evidence-and-starting-values" class="level2">
+<h2 class="anchored" data-anchor-id="evidence-and-starting-values">Evidence and starting values</h2>
+<p>Exactly two chains use the same selective, source-backed starts: <strong>Faatz and Brown +1; López, Kniech, Nevitt, CdeBaca, Lewis, Parady and Gonzales-Gutierrez −1; the other 22 members 0</strong>. Brown is a relatively conservative Democrat, not a Republican. These are initial values only, not fixed positions, prior means or additional observations. The original all-Democrats-at-−1 rule is not used in this reported solution.</p>
+<p>Independent evidence for the historical comparators is documented in <code>Data/Denver/faatz_vote_audit_2026-10-26/agreement_findings.md</code>: contemporary reporting describes Brown as relatively conservative, Progressive Majority backed López and Nevitt, and Kniech has a documented progressive policy/organizational record. The later reported progressive wing and DSA evidence are described below. Membership, endorsement and party labels are not interchangeable.</p>
+<p>Dated affiliation evidence covers 24 of the 31 fitted people: 22 Democratic, one Republican and one Independent during service with earlier D/R observations; seven remain Unknown. Evidence is not assumed to establish continuous intervals. Faatz’s first-person Republican statement explicitly recalls council service; Brooks’s state Democratic appointment evidence is later than council service; New’s Independent description is contemporaneous. Evidence joins retain local IDs and explicit legacy crosswalks. Johnson’s blog label remains in the research archive but Johnson is not fitted here.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="report-table-wrap" role="region" aria-label="Data table" tabindex="0">
@@ -2352,138 +2342,88 @@ table { font-size: .88rem; }
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Albus Brooks</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Amanda Sandoval</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Amanda Sawyer</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Candi CdeBaca</td>
 <td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">-1</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Charlie Brown</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
 <tr class="even">
-<td style="text-align: left;">Chris Herndon</td>
-<td style="text-align: left;">Democratic</td>
+<td style="text-align: left;">Christopher Nevitt</td>
+<td style="text-align: left;">Unknown</td>
 <td style="text-align: right;">-1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Chris Hinds</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Darrell Watson</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Debbie Ortega</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Diana Romero Campbell</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Doug Linkhart</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Flor Alvidrez</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Jamie Torres</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Jolon Clark</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Kendra Black</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Kevin Flynn</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Marsha Johnson</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Michael B. Hancock</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Paul Kashmann</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Paul López</td>
 <td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">-1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Robin Kniech</td>
 <td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">-1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Sarah Parady</td>
 <td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">-1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Serena Gonzales-Gutierrez</td>
 <td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">-1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Shontel Lewis</td>
 <td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">-1</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Stacie Gilmore</td>
-<td style="text-align: left;">Democratic</td>
-<td style="text-align: right;">-1</td>
-</tr>
 <tr class="even">
-<td style="text-align: left;">Carol Boigon</td>
-<td style="text-align: left;">Unknown</td>
+<td style="text-align: left;">Albus Brooks</td>
+<td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Christopher Nevitt</td>
-<td style="text-align: left;">Unknown</td>
+<td style="text-align: left;">Amanda Sandoval</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Amanda Sawyer</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chris Herndon</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chris Hinds</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Darrell Watson</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Debbie Ortega</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diana Romero Campbell</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flor Alvidrez</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jamie Torres</td>
+<td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
@@ -2492,13 +2432,33 @@ table { font-size: .88rem; }
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Jolon Clark</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Judy Montero</td>
 <td style="text-align: left;">Unknown</td>
 <td style="text-align: right;">0</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Kendra Black</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
 <tr class="even">
+<td style="text-align: left;">Kevin Flynn</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Mary Beth Susman</td>
 <td style="text-align: left;">Unknown</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paul Kashmann</td>
+<td style="text-align: left;">Democratic</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
@@ -2512,14 +2472,24 @@ table { font-size: .88rem; }
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Stacie Gilmore</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Susan Shepherd</td>
 <td style="text-align: left;">Unknown</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Wayne New</td>
 <td style="text-align: left;">Independent; earlier Democratic/Republican observations</td>
 <td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Charlie Brown</td>
+<td style="text-align: left;">Democratic</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Jeanne Faatz</td>
@@ -2535,13 +2505,12 @@ table { font-size: .88rem; }
 </section>
 <section id="model-and-identification" class="level2">
 <h2 class="anchored" data-anchor-id="model-and-identification">Model and identification</h2>
-<p>The model is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>β</mi><mi>j</mi></msub><mo>−</mo><msub><mi>α</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Pr(Y_{ij}=1)=\Phi(x_i\beta_j-\alpha_j)</annotation></semantics></math>, with one position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> per person, discrimination <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\beta_j</annotation></semantics></math> and difficulty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\alpha_j</annotation></semantics></math> per event. <code>pscl::ideal(d=1, normalize=TRUE, store.item=FALSE)</code> uses the unchanged default centered normal priors: member variance 1 and item-parameter variance 25.</p>
-<p>Exactly <strong>two party-start chains</strong>, seeds 20261026 and 20261027, run 500,000 iterations after 10,000 burn-in, thinned by 500. Saved draws are reflected, when necessary, toward the leading singular-vector reference of the centered observed vote matrix, with missing centered entries set to zero and the DSA members negative on average on the reference. This changes only displayed sign, not distances or priors. <code>normalize=TRUE</code> supplies the common location/scale convention. Means and equal-tail 95% intervals summarize aligned draws.</p>
-<p>Agreement of two chains from a common start is a sampling diagnostic, not proof that all possible modes have been explored. No additional sensitivity, alternative-start or held-out prediction run is claimed.</p>
-<p><strong>Numerical agreement is not ideological validation.</strong> Both chains put Republican Jeanne Faatz on the same side as CdeBaca and the DSA members, despite starting Faatz at +1 and Democrats at −1. Her 240 retained responses include 185 nays, 55 yeas and 124 sole nays; the full package records 1,404 binary responses for her, July 2011–July 2015. This is not simply a tiny individual sample. A dissent-versus-majority dimension and weak cross-era alignment are possible explanations, not established diagnoses. Reflecting the scale leaves this relative placement unchanged.</p>
+<p>The one-dimensional probit model is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>β</mi><mi>j</mi></msub><mo>−</mo><msub><mi>α</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Pr(Y_{ij}=1)=\Phi(x_i\beta_j-\alpha_j)</annotation></semantics></math>. <code>pscl::ideal(d=1, normalize=TRUE, store.item=FALSE)</code> retains the default centered normal priors: member variance 1; item-parameter variance 25. Each chain uses seed 20261028 or 20261029, <strong>400,000 post-burn-in iterations plus 10,000 burn-in</strong>, thinned by 400, yielding 1,000 saved draws per chain after the initial stored state is removed.</p>
+<p>Draws first align to a singular-vector reference of the centered observed matrix (missing centered entries set to zero). A single whole-run reflection then keeps Brown above the mean of López, Kniech and Nevitt. This is only a display convention: Faatz is not the anchor, no relative ordering is imposed, and Faatz and the DSA members remain opposite under either global sign. Default normalization supplies the location/scale convention. Means and equal-tail 95% intervals summarize saved draws.</p>
 </section>
-<section id="diagnostics" class="level2">
-<h2 class="anchored" data-anchor-id="diagnostics">Diagnostics</h2>
+<section id="sequential-fitting-and-diagnostics" class="level2">
+<h2 class="anchored" data-anchor-id="sequential-fitting-and-diagnostics">Sequential fitting and diagnostics</h2>
+<p>Councils were added one at a time. Existing-member starts were retained; newly included well-known progressive comparators started at −1 and other newcomers at 0. Each window began at 100k iterations and was lengthened to 400k because of weak convergence or low endpoint ESS. Prior windows and run lengths are preserved separately.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="report-table-wrap" role="region" aria-label="Data table" tabindex="0">
@@ -2549,20 +2518,41 @@ table { font-size: .88rem; }
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">Chains</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Iterations</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Maximum R-hat</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Minimum ESS</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Members above 1.1</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Window</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Members</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Events</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Max R-hat</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Min ESS</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">500,000</td>
-<td style="text-align: right;">1.027</td>
-<td style="text-align: right;">157</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">2011⁠–⁠2015</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">239</td>
+<td style="text-align: right;">1.004</td>
+<td style="text-align: right;">192</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2011⁠–⁠2019</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">423</td>
+<td style="text-align: right;">1.080</td>
+<td style="text-align: right;">176</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2011⁠–⁠2023</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: left;">789</td>
+<td style="text-align: right;">1.003</td>
+<td style="text-align: right;">152</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2011⁠–⁠2026</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: left;">1,055</td>
+<td style="text-align: right;">1.037</td>
+<td style="text-align: right;">166</td>
 </tr>
 </tbody>
 </table>
@@ -2575,48 +2565,31 @@ table { font-size: .88rem; }
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">period</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">council</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">members</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">items</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">chain_mean_correlation</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">chain_mean_pearson</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">overall</td>
-<td style="text-align: right;">35</td>
-<td style="text-align: left;">1,060</td>
-<td style="text-align: right;">0.9997561</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2007⁠-⁠2011</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">5</td>
-<td style="text-align: right;">0.9999293</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">2011⁠-⁠2015</td>
 <td style="text-align: right;">13</td>
-<td style="text-align: left;">239</td>
-<td style="text-align: right;">0.9999968</td>
+<td style="text-align: right;">0.9999990</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015⁠-⁠2019</td>
 <td style="text-align: right;">13</td>
-<td style="text-align: left;">184</td>
-<td style="text-align: right;">0.9999927</td>
+<td style="text-align: right;">0.9999945</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019⁠-⁠2023</td>
 <td style="text-align: right;">13</td>
-<td style="text-align: left;">366</td>
-<td style="text-align: right;">0.9999974</td>
+<td style="text-align: right;">0.9999972</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023⁠-⁠2027</td>
 <td style="text-align: right;">13</td>
-<td style="text-align: left;">266</td>
-<td style="text-align: right;">0.9999885</td>
+<td style="text-align: right;">0.9999945</td>
 </tr>
 </tbody>
 </table>
@@ -2624,11 +2597,57 @@ table { font-size: .88rem; }
 </div>
 </div>
 </div>
-<p>These are classical univariate <code>coda</code> R-hat and effective sample size, not rank-normalized split diagnostics. Small vote counts and habitual near-unanimous responses can produce wide intervals even when chains agree.</p>
+<p>For the final window, the 100k run had max R-hat 1.021 and min ESS 47.8. The 400k run has max R-hat <strong>1.037</strong>, min ESS <strong>166</strong> and no member above 1.1. Overall chain-mean agreement is 0.999772. Both maximum R-hat and minimum ESS belong to CdeBaca. Diagnostics were independently recomputed from saved draws; these are classical <code>coda</code> quantities, not rank-normalized split R-hat. Two agreeing chains from common starts do not establish global identification.</p>
+<section id="alternative-historical-alignment" class="level3">
+<h3 class="anchored" data-anchor-id="alternative-historical-alignment">Alternative historical alignment</h3>
+<p>An earlier 35-person fit, retaining the outgoing fragment and starting all Democrats −1, put Faatz alongside the DSA members. Both of its chains also agreed numerically. The present sequence recovers an alternative alignment: Faatz and the later DSA members are opposite in every saved draw, while the two historical councils’ placements are nearly reversed relative to that earlier solution. Recent placements closely agree. This is not just a global sign flip.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="report-table-wrap" role="region" aria-label="Data table" tabindex="0">
+
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Council</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Members</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Pearson: current versus earlier fit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2011⁠-⁠2015</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">-0.999</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015⁠-⁠2019</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">-0.984</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2019⁠-⁠2023</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.998</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023⁠-⁠2027</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.999</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The reported alignment is consistent with direct contemporary voting: Faatz rarely agreed with progressive comparators on divided items. However, source-backed starts select the explored region, so that agreement is not an independent demonstration that this mode is uniquely correct. Starts, seeds and the outgoing fragment differ between runs; the experiment does not isolate their individual effects or rank the modes by posterior support. No stronger priors, fixed member positions, repeated-pattern sensitivity or held-out comparison was added. Historical cross-era interpretation remains the main identification limitation.</p>
 </section>
-<section id="comparison-with-the-20192026-fit" class="level2">
-<h2 class="anchored" data-anchor-id="comparison-with-the-20192026-fit">Comparison with the 2019–2026 fit</h2>
-<p>The 19 shared members’ means have Pearson correlation 0.999. Normalization changes the scale when the historical members enter, so raw numerical shifts are not directly comparable ideological movement. This is a descriptive comparison of two datasets/windows, not an additional sensitivity fit. Earlier report pages are preserved in <code>Results/denver-report-before-oct26/</code> and the old chains remain in <code>Results/Denver-2019/</code>.</p>
+</section>
+<section id="external-comparisons" class="level2">
+<h2 class="anchored" data-anchor-id="external-comparisons">External comparisons</h2>
+<p><strong>Organizational indicators.</strong> Documented DSA membership (CdeBaca), 2023 DSA endorsements, 2019 WFP endorsements and Axios’s reported progressive wing are separate indicators. Existing Denver research establishes Lewis/Parady’s 2023 endorsements; the October 31 Ballotpedia extraction independently records CdeBaca/Parady. All three are fitted, but CdeBaca lost in 2023. The incoming-council endorsement comparison therefore has two endorsees among thirteen serving members. A separate election comparison includes all thirteen incoming members plus outgoing candidate CdeBaca: three documented endorsees versus eleven other fitted candidates. It is not a complete candidate universe.</p>
+<p>Ballotpedia’s index is selective, gives no chapter or precise endorsement date and cannot establish membership or non-endorsement by silence. A 2023 endorsement is not backdated through an entire term. The report’s historical DSA-membership row uses CdeBaca’s existing membership research, not her later endorsement as proof of membership. Evidence remains in <code>Data/Denver/dsa_endorsements_ballotpedia_2026-10-31/</code> and the existing membership/wing ledgers. Main tables use medians, median differences and group sizes; no ordering shares or posterior group-difference intervals are added.</p>
+<p><strong>Presidential validation.</strong> The existing 2024 construction uses Denver Ordinance 22-0300 to assign 301 precincts to council districts, matched to published New York Times returns. Eleven district members serving on Election Day are matched by name; at-large members are omitted. Current Pearson r = 0.293, slope per ten-point Trump-share increase = 0.270, R² = 0.086. This evaluates only the recent council, not historical cross-era alignment. No rank correlations are reported.</p>
 </section>
 <section id="member-estimates" class="level2">
 <h2 class="anchored" data-anchor-id="member-estimates">Member estimates</h2>
@@ -2651,318 +2670,282 @@ table { font-size: .88rem; }
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Candi CdeBaca</td>
-<td style="text-align: right;">-3.458</td>
-<td style="text-align: right;">-4.282</td>
-<td style="text-align: right;">-2.677</td>
-<td style="text-align: right;">1.008</td>
-<td style="text-align: left;">157</td>
+<td style="text-align: right;">-3.408</td>
+<td style="text-align: right;">-4.139</td>
+<td style="text-align: right;">-2.782</td>
+<td style="text-align: right;">1.037</td>
+<td style="text-align: left;">166</td>
 <td style="text-align: right;">350</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Jeanne Faatz</td>
-<td style="text-align: right;">-3.095</td>
-<td style="text-align: right;">-3.877</td>
-<td style="text-align: right;">-2.397</td>
-<td style="text-align: right;">1.027</td>
-<td style="text-align: left;">251</td>
-<td style="text-align: right;">240</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Shontel Lewis</td>
 <td style="text-align: right;">-2.102</td>
-<td style="text-align: right;">-2.912</td>
-<td style="text-align: right;">-1.448</td>
-<td style="text-align: right;">1.002</td>
-<td style="text-align: left;">252</td>
+<td style="text-align: right;">-2.873</td>
+<td style="text-align: right;">-1.536</td>
+<td style="text-align: right;">1.012</td>
+<td style="text-align: left;">188</td>
 <td style="text-align: right;">253</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rafael Espinoza</td>
-<td style="text-align: right;">-1.792</td>
-<td style="text-align: right;">-2.604</td>
-<td style="text-align: right;">-1.084</td>
-<td style="text-align: right;">1.007</td>
-<td style="text-align: left;">585</td>
-<td style="text-align: right;">155</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sarah Parady</td>
-<td style="text-align: right;">-0.444</td>
-<td style="text-align: right;">-0.623</td>
-<td style="text-align: right;">-0.286</td>
-<td style="text-align: right;">1.003</td>
-<td style="text-align: left;">1,685</td>
+<td style="text-align: right;">-0.587</td>
+<td style="text-align: right;">-0.758</td>
+<td style="text-align: right;">-0.442</td>
+<td style="text-align: right;">1.011</td>
+<td style="text-align: left;">1,447</td>
 <td style="text-align: right;">225</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Serena Gonzales-Gutierrez</td>
-<td style="text-align: right;">-0.138</td>
-<td style="text-align: right;">-0.250</td>
-<td style="text-align: right;">-0.045</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">1,622</td>
+<td style="text-align: right;">-0.314</td>
+<td style="text-align: right;">-0.415</td>
+<td style="text-align: right;">-0.227</td>
+<td style="text-align: right;">1.016</td>
+<td style="text-align: left;">1,348</td>
 <td style="text-align: right;">249</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Charlie Brown</td>
-<td style="text-align: right;">0.129</td>
-<td style="text-align: right;">0.040</td>
-<td style="text-align: right;">0.211</td>
+<td style="text-align: left;">Susan Shepherd</td>
+<td style="text-align: right;">-0.119</td>
+<td style="text-align: right;">-0.206</td>
+<td style="text-align: right;">-0.042</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,466</td>
+<td style="text-align: left;">1,267</td>
 <td style="text-align: right;">222</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Paul Kashmann</td>
-<td style="text-align: right;">0.210</td>
-<td style="text-align: right;">0.151</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">971</td>
-<td style="text-align: right;">773</td>
+<td style="text-align: left;">Paul López</td>
+<td style="text-align: right;">-0.043</td>
+<td style="text-align: right;">-0.104</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">1.005</td>
+<td style="text-align: left;">1,182</td>
+<td style="text-align: right;">366</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Jeanne Robb</td>
-<td style="text-align: right;">0.234</td>
-<td style="text-align: right;">0.149</td>
-<td style="text-align: right;">0.319</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,255</td>
-<td style="text-align: right;">229</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Jamie Torres</td>
-<td style="text-align: right;">0.237</td>
-<td style="text-align: right;">0.175</td>
-<td style="text-align: right;">0.297</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,061</td>
+<td style="text-align: right;">-0.016</td>
+<td style="text-align: right;">-0.065</td>
+<td style="text-align: right;">0.037</td>
+<td style="text-align: right;">1.008</td>
+<td style="text-align: left;">1,136</td>
 <td style="text-align: right;">617</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Flor Alvidrez</td>
-<td style="text-align: right;">0.241</td>
-<td style="text-align: right;">0.169</td>
-<td style="text-align: right;">0.314</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">1,253</td>
-<td style="text-align: right;">257</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Amanda Sandoval</td>
-<td style="text-align: right;">0.243</td>
-<td style="text-align: right;">0.183</td>
-<td style="text-align: right;">0.304</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,062</td>
+<td style="text-align: right;">-0.006</td>
+<td style="text-align: right;">-0.055</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">1.004</td>
+<td style="text-align: left;">1,115</td>
 <td style="text-align: right;">599</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Chris Hinds</td>
-<td style="text-align: right;">0.257</td>
-<td style="text-align: right;">0.197</td>
-<td style="text-align: right;">0.320</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,230</td>
-<td style="text-align: right;">580</td>
+<td style="text-align: left;">Paul Kashmann</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.046</td>
+<td style="text-align: right;">0.051</td>
+<td style="text-align: right;">1.007</td>
+<td style="text-align: left;">948</td>
+<td style="text-align: right;">773</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Stacie Gilmore</td>
-<td style="text-align: right;">0.313</td>
-<td style="text-align: right;">0.252</td>
-<td style="text-align: right;">0.373</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,085</td>
-<td style="text-align: right;">745</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Peggy Lehmann</td>
-<td style="text-align: right;">0.321</td>
-<td style="text-align: right;">0.238</td>
-<td style="text-align: right;">0.406</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,141</td>
-<td style="text-align: right;">224</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Wayne New</td>
-<td style="text-align: right;">0.321</td>
-<td style="text-align: right;">0.233</td>
-<td style="text-align: right;">0.408</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">1,093</td>
-<td style="text-align: right;">172</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Diana Romero Campbell</td>
-<td style="text-align: right;">0.327</td>
-<td style="text-align: right;">0.260</td>
-<td style="text-align: right;">0.395</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,193</td>
-<td style="text-align: right;">256</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Darrell Watson</td>
-<td style="text-align: right;">0.369</td>
-<td style="text-align: right;">0.297</td>
-<td style="text-align: right;">0.444</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">1,271</td>
+<td style="text-align: left;">Flor Alvidrez</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.061</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">1,145</td>
 <td style="text-align: right;">257</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Debbie Ortega</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">-0.058</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">1.003</td>
+<td style="text-align: left;">744</td>
+<td style="text-align: right;">696</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chris Hinds</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">-0.041</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">974</td>
+<td style="text-align: right;">580</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Robin Kniech</td>
-<td style="text-align: right;">0.370</td>
-<td style="text-align: right;">0.305</td>
-<td style="text-align: right;">0.435</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,075</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">-0.041</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">1.007</td>
+<td style="text-align: left;">946</td>
 <td style="text-align: right;">733</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Christopher Nevitt</td>
-<td style="text-align: right;">0.375</td>
-<td style="text-align: right;">0.293</td>
-<td style="text-align: right;">0.457</td>
-<td style="text-align: right;">1.003</td>
-<td style="text-align: left;">1,158</td>
-<td style="text-align: right;">237</td>
+<td style="text-align: left;">Stacie Gilmore</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">-0.029</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">1.001</td>
+<td style="text-align: left;">950</td>
+<td style="text-align: right;">745</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Judy Montero</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">-0.041</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">1.001</td>
+<td style="text-align: left;">1,071</td>
+<td style="text-align: right;">221</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Albus Brooks</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">-0.012</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">1.006</td>
+<td style="text-align: left;">995</td>
+<td style="text-align: right;">394</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Christopher Nevitt</td>
+<td style="text-align: right;">0.044</td>
+<td style="text-align: right;">-0.022</td>
+<td style="text-align: right;">0.113</td>
+<td style="text-align: right;">1.004</td>
+<td style="text-align: left;">1,082</td>
+<td style="text-align: right;">232</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Mary Beth Susman</td>
-<td style="text-align: right;">0.382</td>
-<td style="text-align: right;">0.307</td>
-<td style="text-align: right;">0.459</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.111</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,052</td>
+<td style="text-align: left;">933</td>
 <td style="text-align: right;">377</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diana Romero Campbell</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">1,103</td>
+<td style="text-align: right;">256</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Jolon Clark</td>
-<td style="text-align: right;">0.387</td>
-<td style="text-align: right;">0.321</td>
-<td style="text-align: right;">0.454</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,090</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.139</td>
+<td style="text-align: right;">1.001</td>
+<td style="text-align: left;">1,164</td>
 <td style="text-align: right;">521</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Albus Brooks</td>
-<td style="text-align: right;">0.393</td>
-<td style="text-align: right;">0.321</td>
-<td style="text-align: right;">0.471</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,090</td>
-<td style="text-align: right;">394</td>
+<td style="text-align: left;">Peggy Lehmann</td>
+<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">1,137</td>
+<td style="text-align: right;">219</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Judy Montero</td>
-<td style="text-align: right;">0.407</td>
-<td style="text-align: right;">0.320</td>
-<td style="text-align: right;">0.493</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">1,205</td>
-<td style="text-align: right;">226</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Chris Herndon</td>
-<td style="text-align: right;">0.407</td>
-<td style="text-align: right;">0.338</td>
-<td style="text-align: right;">0.475</td>
+<td style="text-align: right;">0.098</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.150</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,011</td>
+<td style="text-align: left;">852</td>
 <td style="text-align: right;">736</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Kendra Black</td>
-<td style="text-align: right;">0.417</td>
-<td style="text-align: right;">0.350</td>
-<td style="text-align: right;">0.490</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,024</td>
+<td style="text-align: right;">0.098</td>
+<td style="text-align: right;">0.044</td>
+<td style="text-align: right;">0.153</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">924</td>
 <td style="text-align: right;">531</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">Darrell Watson</td>
+<td style="text-align: right;">0.117</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.180</td>
+<td style="text-align: right;">1.003</td>
+<td style="text-align: left;">1,112</td>
+<td style="text-align: right;">257</td>
+</tr>
 <tr class="odd">
-<td style="text-align: left;">Amanda Sawyer</td>
-<td style="text-align: right;">0.431</td>
-<td style="text-align: right;">0.348</td>
-<td style="text-align: right;">0.516</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">847</td>
-<td style="text-align: right;">607</td>
+<td style="text-align: left;">Wayne New</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.188</td>
+<td style="text-align: right;">1.006</td>
+<td style="text-align: left;">1,113</td>
+<td style="text-align: right;">172</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Kevin Flynn</td>
-<td style="text-align: right;">0.450</td>
-<td style="text-align: right;">0.384</td>
-<td style="text-align: right;">0.518</td>
+<td style="text-align: left;">Jeanne Robb</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">0.219</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,051</td>
+<td style="text-align: left;">1,137</td>
+<td style="text-align: right;">224</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kevin Flynn</td>
+<td style="text-align: right;">0.177</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">1.001</td>
+<td style="text-align: left;">926</td>
 <td style="text-align: right;">799</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Paul López</td>
-<td style="text-align: right;">0.461</td>
-<td style="text-align: right;">0.384</td>
-<td style="text-align: right;">0.537</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,175</td>
-<td style="text-align: right;">371</td>
-</tr>
 <tr class="even">
-<td style="text-align: left;">Debbie Ortega</td>
-<td style="text-align: right;">0.473</td>
-<td style="text-align: right;">0.396</td>
-<td style="text-align: right;">0.549</td>
+<td style="text-align: left;">Amanda Sawyer</td>
+<td style="text-align: right;">0.203</td>
+<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">0.274</td>
 <td style="text-align: right;">1.001</td>
-<td style="text-align: left;">1,067</td>
-<td style="text-align: right;">696</td>
+<td style="text-align: left;">721</td>
+<td style="text-align: right;">607</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Michael B. Hancock</td>
-<td style="text-align: right;">0.567</td>
-<td style="text-align: right;">-0.254</td>
-<td style="text-align: right;">1.548</td>
+<td style="text-align: left;">Charlie Brown</td>
+<td style="text-align: right;">0.226</td>
+<td style="text-align: right;">0.152</td>
+<td style="text-align: right;">0.301</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: left;">2,000</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Marsha Johnson</td>
-<td style="text-align: right;">0.573</td>
-<td style="text-align: right;">-0.217</td>
-<td style="text-align: right;">1.571</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">1,893</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Susan Shepherd</td>
-<td style="text-align: right;">0.573</td>
-<td style="text-align: right;">0.471</td>
-<td style="text-align: right;">0.681</td>
-<td style="text-align: right;">1.002</td>
-<td style="text-align: left;">1,331</td>
+<td style="text-align: left;">1,089</td>
 <td style="text-align: right;">222</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Doug Linkhart</td>
-<td style="text-align: right;">0.579</td>
-<td style="text-align: right;">-0.226</td>
-<td style="text-align: right;">1.678</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: left;">2,000</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: left;">Rafael Espinoza</td>
+<td style="text-align: right;">1.781</td>
+<td style="text-align: right;">1.124</td>
+<td style="text-align: right;">2.539</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">389</td>
+<td style="text-align: right;">155</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Carol Boigon</td>
-<td style="text-align: right;">0.580</td>
-<td style="text-align: right;">-0.279</td>
-<td style="text-align: right;">1.678</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: left;">2,165</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: left;">Jeanne Faatz</td>
+<td style="text-align: right;">3.179</td>
+<td style="text-align: right;">2.525</td>
+<td style="text-align: right;">3.880</td>
+<td style="text-align: right;">1.010</td>
+<td style="text-align: left;">203</td>
+<td style="text-align: right;">235</td>
 </tr>
 </tbody>
 </table>
@@ -2971,15 +2954,10 @@ table { font-size: .88rem; }
 </div>
 </div>
 </section>
-<section id="external-comparisons" class="level2">
-<h2 class="anchored" data-anchor-id="external-comparisons">External comparisons</h2>
-<p>DSA, Working Families Party and reported progressive-wing indicators are kept separate and used only for their documented councils. Group summaries report medians and differences of medians with sample sizes, without pairwise-ordering statistics or posterior intervals for group differences. Historical absence of an endorsement record is not a negative endorsement label.</p>
-<p>The 2024 presidential comparison retains the existing construction: Denver Ordinance 22-0300 assigns 301 precincts to council districts, matched to published New York Times precinct results. The eleven district members serving on Election Day are matched by name; the two at-large members are omitted. With the expanded scores, Pearson r is 0.306, the slope per ten-point Trump-share increase is 0.315, and R² is 0.094. This validates only the recent council, not all historical councils. No rank correlations are reported.</p>
-</section>
 <section id="reproduction-and-remaining-limits" class="level2">
 <h2 class="anchored" data-anchor-id="reproduction-and-remaining-limits">Reproduction and remaining limits</h2>
-<p>Run <code>Code/79_prepare_denver_2011.r</code>, <code>Code/80_fit_denver_2011.r</code> and <code>Code/81_denver_2011_analysis.r</code> from the project root, then render the report and this appendix with Quarto. <code>DENVER_SUMMARIZE_ONLY=1</code> reuses saved chains; <code>IDEAL_ITER</code> controls the configured run length. Raw originals, party research, prepared inputs and fitted outputs remain separate. Session information is saved with the chains but omitted here.</p>
-<p>The scale is within-city, one-dimensional and constant within each member’s career. Sparse outgoing-council observations, incomplete historical affiliation evidence, event-source limitations and possible unvisited modes remain limitations. The data do not put Denver on a state, national or cross-city common scale.</p>
+<p>From Local, use <code>Code/79_prepare_denver_2011.r</code> for parent inputs; <code>FAATZ_END_YEAR=2027 FAATZ_ITER=400000 Rscript Code/denver_faatz_term_diagnostic.r</code> for the reported fit; <code>Rscript Code/denver_faatz_sequence_check.r</code> for independent saved-draw checks; and <code>Rscript Code/81_denver_2011_analysis.r</code> for report figures/tables. <code>FAATZ_SUMMARIZE_ONLY=1</code> reuses saved raw chains without resampling. Render the two Quarto files afterward. Current report outputs are in <code>Results/Denver-faatz-2011-2027/analysis/</code>; prior HTML/QMD pages are preserved in <code>Results/denver-report-before-nov01/</code> and earlier estimates remain intact.</p>
+<p>The model is one-dimensional and constant within a member’s career; it cannot resolve every policy coalition. Party/endorsement coverage is incomplete and dated, and the scale is not calibrated to other cities, state or national space. Session information is retained with the chains but omitted from this appendix.</p>
 </section>
 
 </main>
