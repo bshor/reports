@@ -4,28 +4,17 @@ Selected self-contained research reports published with GitHub Pages.
 
 ## City Council
 
-- [Chicago City Council ideal points](https://bshor.github.io/reports/chicago-city-council/chicago-report.html)
-  - [Technical appendix](https://bshor.github.io/reports/chicago-city-council/chicago-technical-appendix.html)
+- [How the council data are collected and checked](https://bshor.github.io/reports/city-council-data/data-collection.html)
+- [Chicago City Council, 2003–2026](https://bshor.github.io/reports/chicago-city-council/chicago-report.html) · [technical appendix](https://bshor.github.io/reports/chicago-city-council/chicago-technical-appendix.html)
+- [Denver City Council, 2011–2026](https://bshor.github.io/reports/denver-city-council/denver-report.html) · [technical appendix](https://bshor.github.io/reports/denver-city-council/denver-technical-appendix.html)
+- [New York City Council, 2014–2026](https://bshor.github.io/reports/new-york-city-council/nyc-report.html) · [technical appendix](https://bshor.github.io/reports/new-york-city-council/nyc-technical-appendix.html)
+- [Houston City Council, 2000–2026](https://bshor.github.io/reports/houston-city-council/houston-expanded-report.html) · [technical appendix](https://bshor.github.io/reports/houston-city-council/houston-expanded-technical-appendix.html) · [dashboard](https://bshor.github.io/reports/houston-city-council/houston-dashboard.html) · [Texas bridge diagnostic](https://bshor.github.io/reports/houston-city-council/houston-state-bridge.html)
+- [Los Angeles City Council, 2001–2026](https://bshor.github.io/reports/los-angeles-city-council/la-expanded-report.html) · [technical appendix](https://bshor.github.io/reports/los-angeles-city-council/la-expanded-technical-appendix.html)
+- [Bellaire City Council, 2004–2026](https://bshor.github.io/reports/bellaire-city-council/bellaire-report.html) · [technical appendix](https://bshor.github.io/reports/bellaire-city-council/bellaire-technical-appendix.html)
+- [West University Place City Council, 2012–2026](https://bshor.github.io/reports/west-university-place-city-council/west-university-report.html) · [technical appendix](https://bshor.github.io/reports/west-university-place-city-council/west-university-technical-appendix.html)
+- [Galveston City Council, 2008–2026](https://bshor.github.io/reports/galveston-city-council/galveston-report.html) · [technical appendix](https://bshor.github.io/reports/galveston-city-council/galveston-technical-appendix.html)
 
-- [Denver City Council ideal points](https://bshor.github.io/reports/denver-city-council/denver-report.html)
-  - [Technical appendix](https://bshor.github.io/reports/denver-city-council/denver-technical-appendix.html)
-
-- [New York City Council ideal points](https://bshor.github.io/reports/new-york-city-council/nyc-report.html)
-  - [Technical appendix](https://bshor.github.io/reports/new-york-city-council/nyc-technical-appendix.html)
-
-- [Houston City Council ideal points, 2021–2025](https://bshor.github.io/reports/houston-city-council/houston-report.html)
-  - [Technical appendix](https://bshor.github.io/reports/houston-city-council/houston-technical-appendix.html)
-
-- [Houston City Council pooled ideal points, 2000–2026](https://bshor.github.io/reports/houston-city-council/houston-expanded-report.html) — 77 officials, five mayors, elected-council views and external validation.
-  - [Technical appendix](https://bshor.github.io/reports/houston-city-council/houston-expanded-technical-appendix.html)
-
-- [Los Angeles City Council ideal points, 2004–2026](https://bshor.github.io/reports/los-angeles-city-council/la-expanded-report.html) — preliminary historical estimates with an explicit estimation limitation.
-  - [Expanded technical appendix](https://bshor.github.io/reports/los-angeles-city-council/la-expanded-technical-appendix.html)
-  - [Recent-only report, 2021–2026](https://bshor.github.io/reports/los-angeles-city-council/la-report.html)
-  - [Recent-only technical appendix](https://bshor.github.io/reports/los-angeles-city-council/la-technical-appendix.html)
-
-- [Bellaire City Council ideal points, 2004–2026](https://bshor.github.io/reports/bellaire-city-council/bellaire-report.html) — 26 officials, four mayors, 784 divided roll calls.
-  - [Technical appendix](https://bshor.github.io/reports/bellaire-city-council/bellaire-technical-appendix.html)
+The Houston 2021–2025 and Los Angeles 2021–2026 pages now redirect to the full reports.
 
 ## LLM
 
